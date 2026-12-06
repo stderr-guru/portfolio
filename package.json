@@ -15,6 +15,7 @@
   },
   "dependencies": {
     "@astrojs/cloudflare": "^13.7.0",
+    "@astrojs/sitemap": "^3.7.7",
     "@astrojs/svelte": "^8.1.2",
     "astro": "^6.4.6",
     "ghostty-web": "^0.4.0",
