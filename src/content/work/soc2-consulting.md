@@ -3,7 +3,7 @@ year: '2025'
 category: Security
 title: SOC2 Technical Implementation & Infrastructure Hardening
 description: Led technical SOC2 implementation for a cloud-native client to audit readiness with zero critical findings — SSO consolidation via AWS IAM Identity Center, WAF deployment, and continuous vulnerability scanning with GuardDuty and Intruder.
-tags: [SOC2, WAF, IAM, Vulnrability Scanning]
+tags: [SOC2, WAF, IAM, Vulnerability Scanning]
 order: 2
 ---
 
