@@ -1,8 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 
-const careerStart = 2022;
-const yearsExperience = new Date().getFullYear() - careerStart;
+const yearsExperience = 3;
 
 const certs = [
   { issuer: 'AWS',       name: 'AWS Certified Cloud Practitioner',  year: '2022' },
@@ -306,9 +305,10 @@ const stack = [
 
         <div class="about-bio">
           <p>I'm Jordan Lowell, a Cloud Platform Engineer based in Greensboro, NC. I design and operate AWS and GCP infrastructure for SaaS, analytics, and AI/ML workloads — the kind of systems where downtime isn't an option.</p>
-          <p>At Xtern Software I've built and maintained 50+ production services at 99.96% uptime, architected AWS-based HPC infrastructure supporting NASA Artemis II research workloads, and consulted on SOC 2 readiness for a client's AWS environment — achieving audit readiness with zero critical findings.</p>
+          <p>At Xtern Software (2023 – 2026) I built and maintained 50+ production services at 99.96% uptime, architected AWS-based HPC infrastructure supporting NASA Artemis II research workloads, and consulted on SOC 2 readiness for a client's AWS environment — achieving audit readiness with zero critical findings.</p>
           <p>I care about the full stack of platform work: identity automation with Okta and SCIM, observability with OpenTelemetry, infrastructure as code with Terraform, and the Python and Go glue that ties it all together.</p>
           <p>AAS in Network Management from Forsyth Tech (President's List), and always looking for harder problems to solve.</p>
+          <p>Currently open to consulting and contract work — <a href="/contact">get in touch</a>.</p>
         </div>
 
         <div class="about-ctas">
@@ -331,7 +331,7 @@ const stack = [
         <div class="quick-facts">
           <div class="qf-header">Quick Facts</div>
           <div class="qf-row"><span class="qf-key">location</span><span class="qf-val">Greensboro, NC</span></div>
-          <div class="qf-row"><span class="qf-key">availability</span><span class="qf-val">Open to opportunities</span></div>
+          <div class="qf-row"><span class="qf-key">availability</span><span class="qf-val"><a href="/contact">Consulting &amp; contract</a></span></div>
           <div class="qf-row"><span class="qf-key">experience</span><span class="qf-val">{yearsExperience}+ years</span></div>
           <div class="qf-row"><span class="qf-key">focus</span><span class="qf-val">AWS / GCP / Platform</span></div>
           <div class="qf-row"><span class="qf-key">education</span><span class="qf-val">AAS Network Mgmt</span></div>
@@ -339,9 +339,9 @@ const stack = [
         </div>
 
         <div class="current-role">
-          <div class="cr-label">&gt;_ CURRENT_ROLE</div>
-          <div class="cr-title">Systems Technical Lead</div>
-          <div class="cr-sub">Xtern Software / Cloud Platform Engineering</div>
+          <div class="cr-label">&gt;_ PREVIOUS_ROLE</div>
+          <div class="cr-title">System Administrator → Systems Technical Lead</div>
+          <div class="cr-sub">Xtern Software / 2023 – 2026</div>
         </div>
       </div>
     </div>
