@@ -12,7 +12,7 @@ const { Content } = await render(entry);
 const { title, category, year, tags, description } = entry.data;
 ---
 
-<Layout title={`${title} — Jordan Lowell`} activeNav="work">
+<Layout title={`${title} — Jordan Lowell`} description={description} activeNav="work">
   <style>
     .work-detail {
       padding: 3.5rem 2rem;

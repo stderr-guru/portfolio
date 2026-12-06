@@ -7,7 +7,11 @@ const posts = (await getCollection('writing'))
   .sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime());
 ---
 
-<Layout title="Writing — Jordan Lowell" activeNav="writing">
+<Layout
+  title="Writing — Jordan Lowell"
+  description="Technical writing by Jordan Lowell on infrastructure, open source, Postgres, and platform engineering."
+  activeNav="writing"
+>
   <style>
     .writing-page {
       padding: 3.5rem 2rem;

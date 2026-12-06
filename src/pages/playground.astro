@@ -31,7 +31,11 @@ const posts: PostEntry[] = (await getCollection('writing'))
   }));
 ---
 
-<Layout title="Playground — Jordan Lowell" activeNav="playground">
+<Layout
+  title="Playground — Jordan Lowell"
+  description="An in-browser terminal for exploring Jordan Lowell's projects and posts — try ls, cat, and whoami."
+  activeNav="playground"
+>
   <style>
     .playground-page {
       display: flex;

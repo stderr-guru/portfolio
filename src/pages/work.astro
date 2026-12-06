@@ -7,7 +7,11 @@ const projects = (await getCollection('work'))
   .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
 ---
 
-<Layout title="Work — Jordan Lowell" activeNav="work">
+<Layout
+  title="Work — Jordan Lowell"
+  description="Selected platform engineering case studies by Jordan Lowell, including an AWS HPC research platform for NASA Artemis II workloads and a SOC 2 implementation and infrastructure hardening engagement."
+  activeNav="work"
+>
   <style>
     .work-page {
       padding: 3.5rem 2rem;

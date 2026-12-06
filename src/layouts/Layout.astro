@@ -1,18 +1,52 @@
 ---
 interface Props {
   title?: string;
+  description?: string;
+  /** Absolute URL or site-relative path to a social preview image. */
+  image?: string;
+  type?: 'website' | 'article';
   activeNav?: 'work' | 'writing' | 'about' | 'playground' | 'contact';
 }
 
-const { title = 'Jordan Lowell', activeNav } = Astro.props;
+const SITE_URL = 'https://stderr.guru';
+const SITE_NAME = 'Jordan Lowell';
+
+const {
+  title = 'Jordan Lowell',
+  description = 'Jordan Lowell — platform engineer working on AWS & GCP infrastructure, security, SOC 2, identity and access management, and AI workloads.',
+  image,
+  type = 'website',
+  activeNav,
+} = Astro.props;
+
+// Always canonicalize to the main domain, regardless of the request host.
+const canonicalURL = new URL(Astro.url.pathname, SITE_URL).href;
+const imageURL = image ? new URL(image, SITE_URL).href : undefined;
 ---
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-US">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonicalURL} />
+  <link rel="sitemap" href="/sitemap-index.xml" />
+  <meta name="theme-color" content="#EDEAE2" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#161412" media="(prefers-color-scheme: dark)" />
+
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content={type} />
+  <meta property="og:url" content={canonicalURL} />
+  <meta property="og:site_name" content={SITE_NAME} />
+  {imageURL && <meta property="og:image" content={imageURL} />}
+
+  <meta name="twitter:card" content={imageURL ? 'summary_large_image' : 'summary'} />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  {imageURL && <meta name="twitter:image" content={imageURL} />}
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
