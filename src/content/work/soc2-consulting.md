@@ -2,7 +2,7 @@
 year: '2025'
 category: Security
 title: SOC2 Technical Implementation & Infrastructure Hardening
-description: Led technical SOC2 implementation for a cloud-native client — SSO consolidation via AWS IAM Identity Center, WAF deployment, and continuous vulnerability scanning with GuardDuty and Intruder.
+description: Led technical SOC2 implementation for a cloud-native client to audit readiness with zero critical findings — SSO consolidation via AWS IAM Identity Center, WAF deployment, and continuous vulnerability scanning with GuardDuty and Intruder.
 tags: [SOC2, WAF, IAM, Vulnrability Scanning]
 order: 2
 ---
@@ -12,3 +12,5 @@ Acted as the primary technical consultant to drive a client's infrastructure tow
 Integrated their Google Workspace with AWS IAM Identity Center for centralized SSO. Eliminated static keys and bastion hosts by enforcing secure, auditable terminal access to instances via AWS SSM Session Manager.
 
 Deployed AWS WAF and CloudFront to protect external-facing applications. Implemented continuous vulnerability scanning and intelligent threat detection across the infrastructure using Amazon GuardDuty and Intruder.
+
+The engagement led the client's SOC2 controls to audit readiness with zero critical findings.
