@@ -1,0 +1,24 @@
+# Cloudflare Workers static assets headers (STD-29). See docs/uptime.md.
+# When several rules match, values for the same header are joined with a
+# comma, so later rules use "! Cache-Control" to drop the default first.
+
+# Default (HTML pages, sitemap, robots, favicons): always revalidate so a
+# deploy is visible immediately.
+/*
+  Cache-Control: public, max-age=0, must-revalidate
+  X-Content-Type-Options: nosniff
+
+# Astro's content-hashed build output never changes for a given URL.
+/_astro/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+# Monitor endpoints: never cache, so a monitor never sees a stale result.
+/health
+  ! Cache-Control
+  Cache-Control: no-store
+  Content-Type: text/plain; charset=utf-8
+
+/status.json
+  ! Cache-Control
+  Cache-Control: no-store

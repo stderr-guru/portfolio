@@ -1,0 +1,53 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+  title="Page not found — Jordan Lowell"
+  description="The page you were looking for doesn't exist."
+>
+  <meta slot="head" name="robots" content="noindex" />
+  <style>
+    .not-found {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 3.5rem 2rem;
+    }
+
+    .code {
+      font-size: var(--label-size);
+      letter-spacing: var(--label-spacing);
+      text-transform: uppercase;
+      color: var(--purple);
+      margin-bottom: 0.75rem;
+    }
+
+    .title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    .rule {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 0 0 1.5rem;
+    }
+
+    .body {
+      color: var(--text-body);
+      line-height: 1.7;
+    }
+
+    .body a { color: var(--purple); }
+  </style>
+
+  <div class="not-found">
+    <p class="code">&gt;_ 404</p>
+    <h1 class="title">Page not found</h1>
+    <hr class="rule" />
+    <p class="body">That page doesn't exist. Head back <a href="/">home</a>.</p>
+  </div>
+</Layout>
