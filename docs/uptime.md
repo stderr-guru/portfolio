@@ -139,6 +139,17 @@ an origin.
   - `/`, `/health` and `/status.json` return 200,
   - a random path returns the 404 page,
   - response headers match the table.
+- **Known preview limitation** (seen on this branch's preview, 2026-12-07):
+  - On the PR preview hostname, a random path returns HTTP 404 with
+    Cloudflare's 9-byte `Not found` body instead of the custom `404.html`.
+    `/404` itself serves the custom page.
+  - This matches a reported Workers Builds preview bug
+    (<https://community.cloudflare.com/t/workers-preview-serves-a-9-byte-not-found-for-an-unmatched-path-instead-of-the-as/962849>,
+    Sep 2026). The same `not_found_handling: "404-page"` config reportedly
+    works on production and on the plain workers.dev host.
+  - Don't add a Worker script to work around it. Confirm the custom 404 on
+    production after an approved deploy.
+  - The status code is still a real 404, so monitors are unaffected.
 - Confirm the Workers Builds deploy command is a plain `wrangler deploy` (or
   `versions upload` for previews). It reads `wrangler.jsonc` directly now; no
   adapter-generated config is involved.
