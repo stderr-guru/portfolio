@@ -31,8 +31,10 @@ Cloudflare or monitoring-vendor settings have been changed.
   - **Free and Pro have no uptime SLA.** stderr.guru and jordanlowell.com are
     both on Free.
   - **Business** costs $200/mo billed annually, or $250/mo billed monthly. It
-    includes a **100% uptime SLA** with 1x service credits
-    (<https://www.cloudflare.com/business-sla/>).
+    includes a **100% uptime SLA for the proxied zone/CDN**, with 1x service
+    credits (<https://www.cloudflare.com/business-sla/>). Whether that SLA
+    also covers Workers static-asset serving has **not been confirmed**. Ask
+    Cloudflare before paying for it on that basis.
   - Enterprise/contract plans also list a 100% SLA, with higher credits.
 - **The Workers SLA is Enterprise-only.** It promises 99.99% monthly uptime
   and took effect April 1, 2026
@@ -111,7 +113,7 @@ Cloudflare or monitoring-vendor settings have been changed.
 | Trailing slashes | `html_handling: "auto-trailing-slash"` (the default, now explicit). `/about` returns **307** to `/about/`, which is the same behavior as before. Point monitors at URLs that return 200 directly (`/`, `/health`, `/status.json`). |
 | Cache headers | `public/_headers`:<br>• HTML and other files: `public, max-age=0, must-revalidate`, so a deploy is visible immediately.<br>• `/_astro/*` (content-hashed): `public, max-age=31536000, immutable`.<br>• `/health` and `/status.json`: `no-store`.<br>• All responses: `X-Content-Type-Options: nosniff`.<br>Later rules use `! Cache-Control` to detach the default first; otherwise Cloudflare comma-joins duplicate headers (<https://developers.cloudflare.com/workers/static-assets/headers/>). |
 | Health | Two static files, with no handler code:<br>• `public/health` returns `ok` as `text/plain`.<br>• `public/status.json` returns `{"status":"ok"}`.<br>Both are `no-store`. |
-| CI | `.github/workflows/build.yml` runs on `pull_request` and `push` with bun: `bun install --frozen-lockfile`, then `bun run build`. It also fails if a Worker entry (`_worker.js`, `dist/server`, or `"main"` in wrangler) comes back, or if the 404/health files go missing. |
+| CI | `.github/workflows/build.yml` runs on `pull_request` and `push` with bun: `bun install --frozen-lockfile`, then `bun run build`. It also fails if a Worker entry (`_worker.js`, `dist/server`, or a real `"main"` key in `wrangler.jsonc`) comes back, or if the 404/health files go missing. |
 
 **Verified locally:** `bun run build`, then `wrangler dev` serving the
 assets-only config:
@@ -192,7 +194,8 @@ Jordan has to sign up himself. This document is only a proposal.
    stable string such as `Jordan Lowell`.
 2. `GET https://stderr.guru/status.json`, expecting 200 and a body containing
    `"status":"ok"`. Use `/health` instead if the tool can't do keyword checks
-   on JSON.
+   on JSON. Use `/health` exactly, with **no trailing slash**: `/health/` is
+   a 404.
 3. Optionally `GET https://jordanlowell.com/`, expecting 200 (or 301 once
    STD-6 lands).
 
@@ -230,7 +233,7 @@ as the plan allows, and retries before alerting. Alert on any non-200.
 
 | Risk | Mitigation |
 | --- | --- |
-| Cloudflare edge or control-plane outage | **Accept it.** A static, asset-only site still goes down if Cloudflare does. If a contractual SLA is required, move to Business ($200/mo annual, 100% SLA). |
+| Cloudflare edge or control-plane outage | **Accept it.** A static, asset-only site still goes down if Cloudflare does. If a contractual SLA is required, the options are:<br>• **Business** ($200/mo annual) adds a 100% SLA for the proxied zone/CDN with 1x credits (<https://www.cloudflare.com/plans/>, <https://www.cloudflare.com/business-sla/>). Whether it covers Workers static-asset serving must be confirmed with Cloudflare first.<br>• The **Workers 99.99% SLA** is Enterprise-only. |
 | DNS or registrar problems: domain expiry, a nameserver change, a locked-out account | Set calendar reminders for domain renewal and for checking account-recovery details. Keep registrar lock on. The registrar for each domain isn't recorded in the repo, so write it down somewhere Jordan controls. |
 | Certificate issues | Universal SSL covers the proxied zones. Monitor over HTTPS. Several vendors offer certificate-expiry and domain-expiry alerts, often on paid tiers. |
 | Deploy mistakes: bad build, wrong wrangler binding, broken `_headers` | CI build plus static-output guard (`.github/workflows/build.yml`). Check the Workers Builds preview URL before production. No merge without review. Roll back with Cloudflare Workers versions / previous deployment. Never deploy production from an ad-hoc task. |
@@ -246,6 +249,9 @@ as the plan allows, and retries before alerting. Alert on any non-200.
 2. **Sign up himself** and create the monitors listed in section 3.
 3. **Approve the DNS record (later).** That means approving and creating the
    `status.stderr.guru` CNAME using the target the vendor provides.
-4. **Decide whether a contractual SLA matters.** If it does, Cloudflare
-   Business is $200/mo billed annually. If not, accept "best effort on
-   Cloudflare's edge, measured by an external monitor".
+4. **Decide whether a contractual SLA matters.**
+   - If it does: first ask Cloudflare whether the Business plan's 100%
+     zone/CDN SLA ($200/mo billed annually) covers a Workers static-assets
+     site. If it doesn't, the only Workers SLA is Enterprise (99.99%).
+   - If not: accept "best effort on Cloudflare's edge, measured by an
+     external monitor".

@@ -26,4 +26,7 @@ jobs:
           test -f dist/_headers
           test ! -e dist/_worker.js
           test ! -e dist/server
-          ! grep -q '"main"' wrangler.jsonc
+          if grep -Eq '^[[:space:]]*"main"[[:space:]]*:' wrangler.jsonc; then
+            echo "wrangler.jsonc has a \"main\" key; site must stay assets-only" >&2
+            exit 1
+          fi
