@@ -15,14 +15,12 @@ jobs:
       - uses: oven-sh/setup-bun@v2
       - run: bun install --frozen-lockfile
       - run: bun run build
-      # Guard the static-only architecture (docs/uptime.md): fail if a Worker
-      # entry point or SSR output reappears, or if the health files go missing.
+      # Guard the static-only architecture (docs/hosting.md): fail if a Worker
+      # entry point or SSR output reappears, or if the 404 page or _headers go missing.
       - name: Check static output
         run: |
           test -f dist/index.html
           test -f dist/404.html
-          test -f dist/health
-          test -f dist/status.json
           test -f dist/_headers
           test ! -e dist/_worker.js
           test ! -e dist/server

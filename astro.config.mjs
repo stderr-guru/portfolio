@@ -11,7 +11,7 @@ import sitemap from '@astrojs/sitemap';
 // deployed as Cloudflare Workers static assets with no Worker script (see
 // wrangler.jsonc), so normal page views never invoke Worker code. There is no
 // SSR adapter, no sessions, no KV and no image-transform binding. See
-// docs/uptime.md before adding an adapter or on-demand routes back.
+// docs/hosting.md before adding an adapter or on-demand routes back.
 export default defineConfig({
   site: 'https://stderr.guru',
   output: 'static',
