@@ -1,8 +1,15 @@
 {
   "name": "portfolio",
   "compatibility_date": "2026-06-12",
+  // Assets-only Worker: no "main", so there is no Worker script to invoke.
+  // Cloudflare serves files from ./dist directly; public/_headers sets caching.
+  // Do not add "main", KV/session or IMAGES bindings without reading
+  // docs/hosting.md.
   "assets": {
-    "directory": "./dist"
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    // Unknown paths get dist/404.html with a real 404 status.
+    "not_found_handling": "404-page"
   },
   "observability": {
     "enabled": true,
