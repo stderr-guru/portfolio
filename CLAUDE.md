@@ -4,7 +4,10 @@ Jordan Lowell's portfolio and brand site. Fully static Astro + Svelte site on Cl
 
 ## Claude usage rules
 
-- Use cheaper models (Sonnet or Haiku) for scouting, codebase search and summarizing. Save the stronger model for hard implementation and review calls.
+- All building and fixing, including review and acceptance fixes, runs on Paseo's OpenCode provider (`opencode-go/kimi-k3`, or another Go model if it isn't available).
+- Claude gives each PR exactly one review, on Sonnet. Use Opus only if Jordan asks.
+- Batch acceptance fixes into one round per ticket.
+- No Claude sessions overnight or while Jordan isn't around. Long or overnight work runs only on OpenCode.
 - Compact or summarize context early. Don't carry a long session's whole history forward.
 - Start a fresh session for each ticket or round, seeded with a short handoff (the ticket, relevant files, open issues).
 - Keep CLAUDE.md short and current. Move long reference material into `docs/` and link to it.
