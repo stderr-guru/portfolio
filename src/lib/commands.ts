@@ -148,7 +148,7 @@ export const commands: CommandRegistry = {
         run: () => [
             '',
             c.bold('Jordan Lowell'),
-            'Systems Technical Lead @ Xtern Software',
+            'Previously: System Administrator → Systems Technical Lead @ Xtern Software (2023–2026)',
             'Cloud Platform Engineer — AWS & GCP',
             'Greensboro, NC',
             '',

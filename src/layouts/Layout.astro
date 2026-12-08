@@ -1,18 +1,52 @@
 ---
 interface Props {
   title?: string;
+  description?: string;
+  /** Absolute URL or site-relative path to a social preview image. */
+  image?: string;
+  type?: 'website' | 'article';
   activeNav?: 'work' | 'writing' | 'about' | 'playground' | 'contact';
 }
 
-const { title = 'Jordan Lowell', activeNav } = Astro.props;
+const SITE_URL = 'https://stderr.guru';
+const SITE_NAME = 'Jordan Lowell';
+
+const {
+  title = 'Jordan Lowell',
+  description = 'Jordan Lowell — platform engineer working on AWS & GCP infrastructure, security, SOC 2, identity and access management, and AI workloads.',
+  image,
+  type = 'website',
+  activeNav,
+} = Astro.props;
+
+// Always canonicalize to the main domain, regardless of the request host.
+const canonicalURL = new URL(Astro.url.pathname, SITE_URL).href;
+const imageURL = image ? new URL(image, SITE_URL).href : undefined;
 ---
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-US">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonicalURL} />
+  <link rel="sitemap" href="/sitemap-index.xml" />
+  <meta name="theme-color" content="#EDEAE2" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#161412" media="(prefers-color-scheme: dark)" />
+
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content={type} />
+  <meta property="og:url" content={canonicalURL} />
+  <meta property="og:site_name" content={SITE_NAME} />
+  {imageURL && <meta property="og:image" content={imageURL} />}
+
+  <meta name="twitter:card" content={imageURL ? 'summary_large_image' : 'summary'} />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  {imageURL && <meta name="twitter:image" content={imageURL} />}
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -260,6 +294,10 @@ const { title = 'Jordan Lowell', activeNav } = Astro.props;
         font-size: 0.65rem;
       }
 
+      .nav-links li {
+        min-width: 0;
+      }
+
       .footer-main {
         flex-direction: column;
         align-items: center;
@@ -279,6 +317,14 @@ const { title = 'Jordan Lowell', activeNav } = Astro.props;
       }
     }
 
+    /* five nav items on narrow phones */
+    @media (max-width: 420px) {
+      .nav-links a {
+        font-size: 0.56rem;
+        letter-spacing: 0.04em;
+      }
+    }
+
   </style>
   <slot name="head" />
 </head>
@@ -294,6 +340,7 @@ const { title = 'Jordan Lowell', activeNav } = Astro.props;
       <li class={activeNav === 'writing' ? 'active' : ''}><a href="/writing">Writing</a></li>
       <li class={activeNav === 'about' ? 'active' : ''}><a href="/about">About</a></li>
       <li class={activeNav === 'playground' ? 'active' : ''}><a href="/playground">Playground</a></li>
+      <li class={activeNav === 'contact' ? 'active' : ''}><a href="/contact">Contact</a></li>
     </ul>
     <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
       <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -352,7 +399,7 @@ const { title = 'Jordan Lowell', activeNav } = Astro.props;
             <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
           </svg>
         </a>
-        <a href="https://www.linkedin.com/in/jordandlowell/" aria-label="LinkedIn">
+        <a href="https://www.linkedin.com/in/jordandlowell" aria-label="LinkedIn">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
             <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
             <rect x="2" y="9" width="4" height="12"/>
@@ -378,7 +425,7 @@ const { title = 'Jordan Lowell', activeNav } = Astro.props;
       <p class="footer-colophon">
         Built with <a href="https://astro.build" target="_blank" rel="noopener">Astro</a> &amp; Cloudflare.
         Set in Playfair Display &amp; Inter.
-        Source on <a href="https://github.com" target="_blank" rel="noopener">GitHub</a>.
+        Source on <a href="https://github.com/stderr-guru" target="_blank" rel="noopener">GitHub</a>.
       </p>
     </div>
   </footer>
